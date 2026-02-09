@@ -1,0 +1,157 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --ink: #1b1b1b;
+  --muted: #7a746d;
+  --grid: #dfd9d1;
+  --snake: #1b1b1b;
+  --food: #d95c5c;
+  --panel: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --btn: #1b1b1b;
+  --btn-text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  display: grid;
+  gap: 18px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font-size: 28px;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.scoreboard {
+  display: grid;
+  gap: 2px;
+  text-align: right;
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+}
+
+.scoreboard strong {
+  font-size: 22px;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+.board-wrap {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--grid);
+  box-shadow: 0 10px 30px var(--shadow);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+  gap: 2px;
+  width: min(92vw, 560px);
+  aspect-ratio: 1 / 1;
+  background: var(--grid);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.cell {
+  background: #fefdfb;
+  border-radius: 3px;
+}
+
+.cell.snake {
+  background: var(--snake);
+}
+
+.cell.food {
+  background: var(--food);
+  border-radius: 50%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 600;
+  background: rgba(246, 244, 239, 0.85);
+  border-radius: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.overlay.show {
+  opacity: 1;
+}
+
+.controls {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.controls-row {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  border: none;
+  background: var(--btn);
+  color: var(--btn-text);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--grid);
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (min-width: 700px) {
+  .controls {
+    display: none;
+  }
+}
